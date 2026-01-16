@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الخاص 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Amiri:ital@1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --main-bg: #fffafb;
+            --soft-rose: #f8d7da;
+            --dark-rose: #d63384;
+            --text-gray: #4a4a4a;
+            --lavender: #e2e2f3;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--main-bg);
+            margin: 0;
+            color: var(--text-gray);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* شاشة القفل */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f3 0%, #f8d7da 100%);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; padding: 20px; box-sizing: border-box;
+            transition: opacity 1s ease;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(214, 51, 132, 0.08);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .heart-icon { font-size: 3rem; margin-bottom: 10px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        input[type="password"] {
+            width: 80%; padding: 10px; margin: 15px 0;
+            border: 1px solid var(--soft-rose); border-radius: 10px; outline: none; text-align: center;
+        }
+
+        button {
+            background-color: var(--dark-rose); color: white; border: none;
+            padding: 10px 20px; border-radius: 10px; cursor: pointer; transition: 0.3s;
+        }
+
+        button:hover { background-color: #b0246b; }
+
+        .error { color: var(--dark-rose); font-size: 0.8rem; margin-top: 10px; display: none; }
+
+        /* المحتوى الرئيسي */
+        .hidden { display: none; }
+
+        .glass-nav {
+            position: sticky; top: 10px; display: flex; justify-content: center;
+            gap: 8px; padding: 10px; z-index: 100; flex-wrap: wrap;
+        }
+
+        .glass-nav button {
+            background: rgba(255, 255, 255, 0.9); color: var(--text-gray);
+            backdrop-filter: blur(8px); border: 1px solid var(--soft-rose);
+            padding: 8px 12px; font-size: 0.85rem; border-radius: 12px;
+        }
+
+        .content-area { width: 95%; margin: 20px auto; padding: 10px; text-align: center; }
+
+        .tab-content { display: none; animation: fadeIn 1s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .romantic-letter { padding: 20px; font-size: 1.1rem; text-align: right; border-radius: 15px; background: white; margin-top: 20px; }
+
+        /* الكروت */
+        .grid-container { display: flex; flex-direction: column; align-items: center; gap: 25px; margin-top: 30px; }
+        .flip-card { width: 90%; max-width: 300px; height: 180px; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; cursor: pointer; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 15px; padding: 15px; box-sizing: border-box; }
+        .flip-card-front { background-color: var(--soft-rose); color: var(--dark-rose); font-weight: bold; }
+        .flip-card-back { background-color: var(--dark-rose); color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+
+        .promise-box { background: white; padding: 15px; border-right: 5px solid var(--dark-rose); margin-bottom: 15px; border-radius: 5px; text-align: right; }
+
+        @media (min-width: 768px) {
+            .grid-container { flex-direction: row; justify-content: center; }
+            .glass-nav button { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="overlay">
+        <div class="login-box">
+            <div class="heart-icon">🤍</div>
+            <p class="login-text">المكان ده مش لأي حد… ده معمول لقلب واحد بس.</p>
+            <input type="password" id="passwordInput" placeholder="اكتبي كلمة السر هنا...">
+            <br>
+            <button onclick="checkPassword()">دخول للقلب</button>
+            <p id="error-msg" class="error">كلمة السر هي مفتاح قلبي.. جربي تاني 🌸</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <nav class="glass-nav">
+            <button onclick="showTab('home')">البداية</button>
+            <button onclick="showTab('feelings')">مشاعري</button>
+            <button onclick="showTab('cards')">ذكرياتنا</button>
+            <button onclick="showTab('promises')">وعود</button>
+        </nav>
+
+        <main class="content-area">
+            <section id="home" class="tab-content active">
+                <h1 class="romantic-title">أهلاً يا ست البنات ✨</h1>
+                <p>عارفة.. ساعات بحس إن الكلام قليل اوي قدام اللي بحس بيه معاكي. المكان ده عملتهولك عشان كل ما تحسي إن الدنيا تقيلة عليكي، تفتكري إن فيه قلب بيحبك أكتر من أي حاجة في الدنيا.</p>
+            </section>
+
+            <section id="feelings" class="tab-content">
+                <h2 class="section-title">إلى الجميلة 🌸</h2>
+                <div class="romantic-letter">
+                    <p>بكتبلك الكلام ده وأنا بفكر في كل لحظة عشناها.. حبك هو الأمان اللي لقيته بعد طول انتظار.</p>
+                    <p>إنتي الوحيدة اللي قدرت تفهم سكاتي قبل كلامي، وعشان كدة إنتي وصية قلبي ونور عيني.</p>
+                </div>
+            </section>
+
+            <section id="cards" class="tab-content">
+                <div class="grid-container">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">أول إحساس</div>
+                            <div class="flip-card-back">أول ما شوفتك عرفت إنك انتي قلبي كلو.</div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">ضحكتك</div>
+                            <div class="flip-card-back">لو تعرفي ضحكتك بتعمل إيه فيا، لكنتي فضلتي تضحكي طول العمر.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="promises" class="tab-content">
+                <h2 class="section-title">وعود من قلبي 🕊️</h2>
+                <div class="promise-list">
+                    <div class="promise-box">أوعدك إني أفضل جنبك وسندك مهما مالت الدنيا بينا.</div>
+                    <div class="promise-box">أوعدك إني أحترم قلبك وأحافظ على مشاعرك كأنها أغلى ما أملك.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // دالة التحقق من كلمة السر
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('error-msg');
+            
+            // كلمة السر هي "1" كما في طلبك السابق أو عدلها كما تحب
+            if (pass === '1') {
+                document.getElementById('login-page').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                }, 1000);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // دالة التنقل بين الأقسام
+        function showTab(tabId) {
+            // إخفاء كل الأقسام
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // إظهار القسم المطلوب
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
